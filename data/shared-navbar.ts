@@ -46,8 +46,8 @@ export const SHARED_NAVBAR = {
     "aboutSoon": "",
     "workClassName": "navbar_link w-inline-block w--current",
     "workAriaCurrent": "page",
-    "servicesHref": "https://bymonolog.com/#services",
-    "processHref": "https://bymonolog.com/#process",
+    "servicesHref": "/#services",
+    "processHref": "/#process",
     "brand": {
       "image": {
         "src": "/arxenovasocial-logo.webp",

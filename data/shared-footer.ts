@@ -35,7 +35,7 @@ export const SHARED_FOOTER = {
     "kind": "main",
     "workClassName": "footer_nav_text w-inline-block w--current",
     "workAriaCurrent": "page",
-    "emailText": "\u2ba1 hello@bymonolog.com",
+    "emailText": "\u2ba1 hello@arxenovasocial.com",
     "embeddedCss": "\n  .footer_middle_webflow {\n    transition: opacity 0.3s var(--animation-secondary);\n  }\n\n  @media (hover:hover) and (pointer:fine) {\n\t.footer_middle_webflow:hover {\n      opacity: 0.8;\n    }\n\n  .footer_time_period {\n\tmargin-left: 0.2em;\n    }\n}\n"
   },
   "project": {

@@ -118,9 +118,9 @@ const CanonicalFooter = forwardRef<HTMLElement, CanonicalFooterProps>(function C
             </span>
             {" Jakarta, Indonesia"}
           </div>
-          <a href={"mailto:hello@bymonolog.com"} className={"footer_middle_email w-inline-block"}>
+          <a href={"mailto:hello@arxenovasocial.com"} className={"footer_middle_email w-inline-block"}>
             <div className={"footer_middle_email u-text-style-h4"}>
-              {"\u2ba1 huy@bymonolog.com"}
+              {"\u2ba1 hello@arxenovasocial.com"}
             </div>
           </a>
           <a href={"https://webflow.com/@byhuy"} target={"_blank"} className={"footer_middle_webflow w-inline-block"}>
@@ -282,7 +282,7 @@ const CanonicalFooter = forwardRef<HTMLElement, CanonicalFooterProps>(function C
                     <path d={FOOTER_ARTWORK[2]} fill={"currentColor"} className={"path-4"} />
                   </svg>
                 </a>
-                <a data-hover-highlight={"link"} href={"mailto:hello@bymonolog.com?subject=Coming%20from%20your%20website%3A%20%5BSubject%5D"} className={"footer_middle_email w-inline-block"}>
+                <a data-hover-highlight={"link"} href={"mailto:hello@arxenovasocial.com?subject=Coming%20from%20your%20website%3A%20%5BSubject%5D"} className={"footer_middle_email w-inline-block"}>
                   <div data-hover-heading={""} className={"footer_middle_email u-text-style-h6"}>
                     {footer.emailText}
                   </div>

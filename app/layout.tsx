@@ -126,7 +126,7 @@ export default function RootLayout({
     <html
       lang="en"
       className="w-mod-js"
-      data-wf-domain="bymonolog.com"
+      data-wf-domain="arxenovasocial.com"
       data-wf-page="68b652bbd6c64a44c8fe3e53"
       data-wf-site="68b652bbd6c64a44c8fe3e5e"
       {...rootOwnership}
