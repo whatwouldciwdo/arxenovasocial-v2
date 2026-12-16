@@ -29,9 +29,7 @@ export default function AppRouterRuntimeProvider({ children }: { children: React
   const controllerRef = useRef<AppRouterNavigationController | null>(null);
   pathnameRef.current = pathname;
 
-  // React owns Lenis when AppRouterRuntimeProvider is mounted.
-  // useLenisController installs window.__lenis_owner = 'react' which causes the
-  // repaired monolog-runtime.js to skip its own oe() Lenis init.
+  // Claim Lenis ownership so monolog-runtime.js skips its own oe() init.
   useLenisController(true);
 
   useEffect(() => {

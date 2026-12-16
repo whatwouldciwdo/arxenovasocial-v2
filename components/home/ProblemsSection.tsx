@@ -5,7 +5,6 @@ import AppsWeDevelop from './AppsWeDevelop';
 const previousPath = 'M6.696 13L0 6.5L6.696 0L8.04 1.32796L3.672 5.5448H13V7.4552H3.672L8.04 11.6953L6.696 13Z';
 const nextPath = 'M6.304 -5.85383e-07L13 6.5L6.304 13L4.96 11.672L9.328 7.4552L4.84742e-07 7.4552L6.51754e-07 5.5448L9.328 5.5448L4.96 1.30466L6.304 -5.85383e-07Z';
 
-// Markup only: legacy owns slider, SplitText, stacking, highlight, and cleanup.
 export default function ProblemsSection() {
   return (
     <section data-theme-section="dark" data-stacking-cards-item="" data-slider="" className="problems_home_wrap">

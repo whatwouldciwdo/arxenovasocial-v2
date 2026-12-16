@@ -10,6 +10,11 @@ out/
 .env
 .env.local
 .env.production
+.env.*
+!.env.production.example
+
+# Local raw media scratch folder
+temp/
 
 # OS files
 Thumbs.db
@@ -25,22 +30,3 @@ npm-debug.log*
 
 # TypeScript incremental cache
 *.tsbuildinfo
-
-# Local migration evidence and Playwright output
-artifacts/
-playwright-report/
-test-results/
-
-# Kilo local configuration and managed worktrees
-.kilo/
-
-# Dev-only files (kept locally, not deployed)
-tests/
-scripts/
-docs/
-PRD.md
-TASK.md
-playwright.config.ts
-tsconfig.work-filter-check.json
-.env.*
-!.env.production.example

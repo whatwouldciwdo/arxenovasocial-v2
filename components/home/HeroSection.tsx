@@ -8,7 +8,6 @@ function renderArtwork(node: SvgArtworkNode | string, key: number): React.ReactN
     node.children?.map((child, index) => renderArtwork(child, index)));
 }
 
-// Markup only: the legacy runtime owns SplitText, intro animation, canvas, and parallax.
 export default function HeroSection() {
   return (
     <section data-animate="" data-theme-section="dark" data-scroll-container="" data-target-translate="100" data-overlay-container="" className="hero_home_wrap">

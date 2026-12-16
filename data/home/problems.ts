@@ -15,7 +15,6 @@ export const problemStats: readonly ProblemStat[] = [
   { value: '30+', message: 'Globally recognized awards (Awwwards, FWA, CSSDA)' },
 ];
 
-// Keep source order and legacy alt text, including known label mismatches.
 export const clientLogos: readonly ClientLogo[] = [
   { label: 'GOETHE INSTITUT', src: '/images/clients/Goethe-Logo.jpg', alt: 'Goethe', style: { borderRadius: '6px' } },
   { label: 'BERDIKARI RAYA', src: '/images/clients/berdikariraya.png', alt: 'Berdikari Raya' },

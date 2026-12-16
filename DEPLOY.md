@@ -1,4 +1,4 @@
-# Deploy arxenovasocial.com — aaPanel + Ubuntu
+# Deploy arxenovasocial.com (aaPanel + Ubuntu)
 
 Stack: Next.js 14 (`next start`, port 3000) behind Nginx (aaPanel), managed by PM2.
 Repo: https://github.com/whatwouldciwdo/arxenovasocial-v2

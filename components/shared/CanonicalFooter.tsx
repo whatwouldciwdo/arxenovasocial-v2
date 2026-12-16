@@ -1,6 +1,5 @@
 "use client";
 
-// Generated markup from scripts/generate-footer-data.mjs; behavior is maintained separately below.
 import React, { forwardRef, type ComponentPropsWithoutRef, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { SHARED_FOOTER, FOOTER_ARTWORK, type FooterVariant } from "@/data/shared-footer";
@@ -19,7 +18,6 @@ export type CanonicalFooterProps = Omit<ComponentPropsWithoutRef<"footer">, "chi
   modularBehavior?: boolean;
 };
 
-// The generated children remain route-exact; the opt-in client effect owns essentials only.
 const CanonicalFooter = forwardRef<HTMLElement, CanonicalFooterProps>(function CanonicalFooter(
   { variant, modularBehavior = process.env.NEXT_PUBLIC_FOOTER_BEHAVIOR === FOOTER_BEHAVIOR_VALUE, ...rootProps },
   forwardedRef,

@@ -15,8 +15,6 @@ function LinkContent({ label }: { readonly label: string }) {
   return <><div data-hover-heading="" className="footer_nav_span u-text-style-h3">{label}</div><div data-footer-arrow="" className="footer_nav_span u-text-style-h3 is-arrow">→</div></>;
 }
 
-// Markup only. The legacy ke() initializer remains the sole state, animation,
-// scroll-lock, keyboard, and lifecycle owner during this migration unit.
 export default function SharedMenuOverlay() {
   return (
     <div className="menu_wrap">

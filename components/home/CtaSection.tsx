@@ -15,7 +15,6 @@ function ButtonArrow({ absolute = false }: { readonly absolute?: boolean }) {
   return <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 12 12" fill="none" className={`g_btn_svg ${variant}${absolute ? ' is-absolute' : ''}`}><path d={arrowPath} fill="currentColor" /></svg>;
 }
 
-// Markup only: the legacy runtime owns scroll translation and CTA animation.
 export default function CtaSection({ themeSection }: { readonly themeSection?: 'dark' } = {}) {
   return (
     <section className="cta_home_wrap" data-theme-section={themeSection}>

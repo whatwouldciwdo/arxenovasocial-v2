@@ -7,7 +7,6 @@ export interface ProcessStep {
   readonly cta: string;
 }
 
-// Preserve baseline punctuation, double spaces, URL queries, and ordering.
 export const processSteps: readonly ProcessStep[] = [
   {
     id: '01',

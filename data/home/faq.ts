@@ -12,7 +12,6 @@ export interface FaqItem {
 const text = (value: string): FaqAnswerNode => ({ type: 'text', value });
 const br: FaqAnswerNode = { type: 'br' };
 
-// Preserve source whitespace, line breaks, links, entities, and ordering.
 export const faqItems: readonly FaqItem[] = [
   {
     question: 'Who will actually be working on our project?',

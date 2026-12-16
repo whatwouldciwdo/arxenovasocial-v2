@@ -120,7 +120,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Temporary opt-in until monolog-runtime honors the ownership marker below.
   const soundProviderEnabled = process.env.NEXT_PUBLIC_SOUND_PROVIDER_ENABLED === '1';
   const modularFooterEnabled = process.env.NEXT_PUBLIC_FOOTER_BEHAVIOR === 'modular';
   const sharedOverlayProviderEnabled = process.env.SHARED_OVERLAYS_OWNER === 'react';
@@ -146,7 +145,6 @@ export default function RootLayout({
         <link rel="icon" type="image/webp" href="/arxenovasocial-logo.webp" />
         <link rel="stylesheet" href="/css/webflow.shared.css" />
         <link rel="stylesheet" href="/css/monolog-custom.css" />
-        {/* Capability classes must not mutate the root before React hydrates it. */}
         <Script
           id="webflow-capabilities"
           src="/js/webflow-capabilities.js"
@@ -174,7 +172,6 @@ export default function RootLayout({
           </SharedOverlayProvider>
         </SoundProvider>
 
-        {/* Persistent bridge is inert until a marked FAQ root is initialized by the runtime. */}
         <Script src="/js/faq-behavior.js" strategy="beforeInteractive" />
         <Script src="/js/monolog-runtime.js" strategy="afterInteractive" />
       </body>

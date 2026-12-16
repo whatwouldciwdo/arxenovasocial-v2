@@ -74,8 +74,7 @@ export function createSharedOverlayController(doc: Document): SharedOverlayContr
   let observedContainer = doc.querySelector('[data-barba="container"]');
   const modal = () => doc.querySelector<HTMLElement>('.about_modal_wrap');
 
-  // GSAP animation bridges — installed by repaired monolog-runtime.js.
-  // Falls back to direct style manipulation if runtime hasn't loaded yet.
+  // Delegates to GSAP bridges from monolog-runtime.js, falling back to inline styles before load.
   const menuAnimBridge = () =>
     (window as unknown as Record<string, { open: () => void; close: () => void } | undefined>).__menu_anim;
   const aboutAnimBridge = () =>
@@ -95,7 +94,6 @@ export function createSharedOverlayController(doc: Document): SharedOverlayContr
     if (locked) body.setAttribute('data-lenis-prevent', 'true');
     else body.removeAttribute('data-lenis-prevent');
 
-    // Menu animation: delegate to GSAP bridge or fall back to direct style
     if (menuOpen !== prevMenuOpen) {
       prevMenuOpen = menuOpen;
       const anim = menuAnimBridge();
@@ -103,7 +101,6 @@ export function createSharedOverlayController(doc: Document): SharedOverlayContr
         if (menuOpen) anim.open();
         else anim.close();
       } else {
-        // Fallback: direct style (matches runtime initial state, no easing)
         const menuContain = doc.querySelector<HTMLElement>('.menu_contain');
         const menuPopup = doc.querySelector<HTMLElement>('.menu_popup_collection');
         if (menuContain) {
@@ -120,7 +117,6 @@ export function createSharedOverlayController(doc: Document): SharedOverlayContr
       }
     }
 
-    // About animation: delegate to GSAP bridge or fall back to direct style
     if (aboutOpen !== prevAboutOpen) {
       prevAboutOpen = aboutOpen;
       if (closeTimer) {

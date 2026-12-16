@@ -7,15 +7,7 @@ import {
   APP_ROUTER_NAVIGATION_RESET,
 } from './app-router-runtime';
 
-/**
- * Window-level Lenis API surface that React exposes for compatibility with
- * the legacy runtime's Barba hooks (which still run for behaviors that haven't
- * been migrated yet).
- *
- * Legacy runtime calls window.__lenis_compat.onBarbaLeave() instead of b.stop(),
- * onBarbaBeforeEnter() instead of b.scrollTo(0,…), and onBarbaEnter() instead of
- * b.resize() + b.start(). These are installed by useLenisController.
- */
+// Exposes React-owned Lenis lifecycle hooks for legacy Barba calls.
 export interface LenisCompat {
   onLegacyInit: (preserveScroll: boolean) => void;
   onBarbaLeave: () => void;
@@ -23,7 +15,6 @@ export interface LenisCompat {
   onBarbaEnter: () => void;
 }
 
-/** Minimal Lenis interface — we access the browser-global Lenis via window. */
 interface LenisInstance {
   raf: (time: number) => void;
   on: (event: string, cb: (...args: unknown[]) => void) => void;
@@ -37,15 +28,10 @@ interface LenisInstance {
 
 declare global {
   interface Window {
-    /** Exposed by repaired runtime (window.Lenis constructor). */
     Lenis?: new (opts: Record<string, unknown>) => LenisInstance;
-    /** Active Lenis instance — written by React or by legacy runtime. */
     __lenis?: LenisInstance | null;
-    /** Owner marker — 'react' means React created and manages the instance. */
     __lenis_owner?: 'react' | 'legacy';
-    /** Compat hooks for legacy Barba lifecycle calls. */
     __lenis_compat?: LenisCompat;
-    /** GSAP ScrollTrigger (vendored by runtime). */
     ScrollTrigger?: {
       update: () => void;
       refresh: () => void;
@@ -64,7 +50,6 @@ declare global {
 function createLenis(preserveScroll = false): LenisInstance | null {
   const LenisCtor = window.Lenis;
   if (!LenisCtor) {
-    // Runtime hasn't loaded yet; will be retried after APP_ROUTER_NAVIGATION_COMPLETE
     console.warn('[useLenis] Lenis constructor not available yet');
     return null;
   }
@@ -80,17 +65,6 @@ function createLenis(preserveScroll = false): LenisInstance | null {
   return instance;
 }
 
-/**
- * useLenisController — React hook that owns the main Lenis smooth-scroll
- * instance when `NEXT_PUBLIC_APP_ROUTER_RUNTIME === '1'`.
- *
- * Lifecycle:
- * - On mount: claim window.__lenis_owner = 'react', create Lenis, start tick.
- * - On APP_ROUTER_NAVIGATION_START: stop Lenis (mirrors Barba leave).
- * - On APP_ROUTER_NAVIGATION_RESET: scroll to 0, resize (mirrors beforeEnter).
- * - On APP_ROUTER_NAVIGATION_COMPLETE: resize + start (mirrors Barba enter).
- * - On unmount: destroy Lenis, release ownership marker.
- */
 export function useLenisController(enabled: boolean) {
   const instanceRef = useRef<LenisInstance | null>(null);
   const tickRef = useRef<((time: number) => void) | null>(null);
@@ -98,7 +72,6 @@ export function useLenisController(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
 
-    // Claim ownership — repaired runtime will skip its own oe() call
     window.__lenis_owner = 'react';
 
     function startTick(inst: LenisInstance) {
@@ -136,10 +109,8 @@ export function useLenisController(enabled: boolean) {
       startTick(inst);
     }
 
-    // Install compat hooks for legacy Barba lifecycle calls
     window.__lenis_compat = {
       onLegacyInit(preserveScroll) {
-        // Legacy oe() was called (e.g. from resize), but we're the owner — re-create
         initLenis(preserveScroll);
       },
       onBarbaLeave() {
@@ -158,19 +129,17 @@ export function useLenisController(enabled: boolean) {
       },
     };
 
-    // Initial creation — wait for runtime to load Lenis global
     function tryInit() {
       if (window.Lenis) {
         initLenis(false);
       } else {
-        // Runtime loads afterInteractive; retry until available
+        // Runtime loads afterInteractive; retry until window.Lenis exists.
         const id = setTimeout(tryInit, 50);
         window.pageCleanupFunctions?.add(() => clearTimeout(id));
       }
     }
     tryInit();
 
-    // Navigation events from AppRouterRuntimeProvider
     function onNavStart() {
       instanceRef.current?.stop();
     }
@@ -190,7 +159,6 @@ export function useLenisController(enabled: boolean) {
       window.ScrollTrigger?.refresh();
     }
 
-    // Resize — mirror legacy at() behaviour
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     function onResize() {
       if (resizeTimer !== null) clearTimeout(resizeTimer);
@@ -220,7 +188,6 @@ export function useLenisController(enabled: boolean) {
       }
       window.__lenis = null;
       window.__lenis_compat = undefined;
-      // Release ownership so legacy can take over if needed
       if (window.__lenis_owner === 'react') {
         window.__lenis_owner = 'legacy';
       }
