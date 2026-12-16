@@ -13,13 +13,17 @@ import {
 
 function WorkCard({
   project,
+  index,
   reactOwned,
   status,
 }: {
   readonly project: WorkProject;
+  readonly index: number;
   readonly reactOwned: boolean;
   readonly status: WorkFilterStatus;
 }) {
+  const [revealed, setRevealed] = useState(false);
+
   return (
     <div
       data-count-item=""
@@ -29,15 +33,30 @@ function WorkCard({
       role="listitem"
       className="hero_work_item w-dyn-item"
     >
-      <div className="works_work_link">
+      <div
+        className="works_work_link"
+        data-cover-revealed={revealed ? 'true' : undefined}
+      >
         <div className="clickable_wrap">
-          <a target={project.href ? '_blank' : undefined} href={project.href ?? undefined} className="clickable_link w-inline-block">
-            <span className="clickable_text u-sr-only">{project.title}</span>
-          </a>
-          {/* Preserve the canonical empty type attribute rather than supplying a new button default. */}
-          <button type={'' as React.ButtonHTMLAttributes<HTMLButtonElement>['type']} className="clickable_btn">
-            <span className="clickable_text u-sr-only">{project.title}</span>
-          </button>
+          {project.href ? (
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={project.href}
+              className="clickable_link w-inline-block"
+            >
+              <span className="clickable_text u-sr-only">{project.title}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              aria-pressed={revealed}
+              onClick={() => setRevealed(current => !current)}
+              className="clickable_btn is-preview-toggle"
+            >
+              <span className="clickable_text u-sr-only">{`Preview ${project.title} cover`}</span>
+            </button>
+          )}
         </div>
         <div id="w-node-d6dc63e8-c557-23c7-915d-a3a446b84c34-40e8e4bd" className="works_work_cover u-ratio-1-1">
           <div className="works_work_hover">
@@ -48,8 +67,29 @@ function WorkCard({
               <span className="works_work_text u-text-style-small">{'View project \u2192'}</span>
             </div>
           </div>
-          <img src={project.imageSrc} loading="lazy" alt="" className="works_work_image" />
+          <img
+            src={project.imageSrc}
+            width={1200}
+            height={1500}
+            loading={index < 3 ? 'eager' : 'lazy'}
+            alt={`${project.title} project cover`}
+            className="works_work_image"
+          />
           <div className="works_work_overlay" />
+          <div className="works_work_logo_cover" aria-hidden="true">
+            <img
+              src={project.logoSrc}
+              width={480}
+              height={480}
+              loading={index < 3 ? 'eager' : 'lazy'}
+              alt=""
+              className={[
+                'works_work_logo',
+                project.logoRounded ? 'is-rounded' : '',
+                project.logoPadded ? 'is-padded' : '',
+              ].filter(Boolean).join(' ')}
+            />
+          </div>
         </div>
         <div id="w-node-d6dc63e8-c557-23c7-915d-a3a446b84c3a-40e8e4bd" className="works_work_content">
           <div className="works_work_title">
@@ -152,7 +192,7 @@ export default function WorkHeroSection({ reactFilters = false }: { readonly rea
           <div data-layout-status="active" data-layout-type="grid" className="hero_work_collection w-dyn-list">
             <div data-count-group="work" aria-live="polite" role="list" className="hero_work_list u-grid-custom w-dyn-items">
               {WORK_HERO.projects.map((project, index) => (
-                <WorkCard key={project.title} project={project} reactOwned={reactOwned} status={statuses[index]} />
+                <WorkCard key={project.title} project={project} index={index} reactOwned={reactOwned} status={statuses[index]} />
               ))}
             </div>
           </div>

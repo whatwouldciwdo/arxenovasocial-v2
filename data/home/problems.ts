@@ -24,5 +24,5 @@ export const clientLogos: readonly ClientLogo[] = [
   { label: 'PLN INDONESIA POWER', src: '/images/clients/PLN-INDONESIAPOWER-LOGO.png', alt: 'Supersolid Agency' },
   { label: 'PLN', src: '/images/clients/PLN-LOGO.svg', alt: 'SLIK Agency' },
   { label: 'SATU SISI SOCIAL HOUSE', src: '/images/clients/satusisisocialhouse-logo.png', alt: 'Mammoth Murals' },
-  { label: 'Backhouse', src: 'https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/69e9f4a05d31ea04c8f9f86a_Client-2.svg', alt: 'Backhouse' },
+  { label: 'DISNAKER KOTA CILEGON', src: '/images/clients/disnaker-kota-cilegon-dark.png', alt: 'Disnaker Kota Cilegon' },
 ];

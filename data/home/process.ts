@@ -29,7 +29,7 @@ export const processSteps: readonly ProcessStep[] = [
     id: '03',
     heading: 'We send it into the world',
     description: "Your brand and  website goes live as a long-term asset that turns attention into opportunity, attracts the clients you're built for, and grows with you.",
-    videoSrc: '',
+    videoSrc: '/videos/step-03.mp4',
     href: '',
     cta: 'See step 03 in action ↗',
   },

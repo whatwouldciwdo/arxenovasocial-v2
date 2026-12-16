@@ -18,6 +18,9 @@ export interface WorkProject {
   readonly year: string;
   readonly yearClassName: string;
   readonly imageSrc: string;
+  readonly logoSrc: string;
+  readonly logoRounded?: boolean;
+  readonly logoPadded?: boolean;
   readonly services: readonly WorkService[];
 }
 
@@ -68,7 +71,9 @@ export const WORK_HERO = {
       "description": "A strategic logo rebrand that gives Satu Sisi Social House a distinctive, memorable identity designed to strengthen recognition and connect with its audience.",
       "year": "2025",
       "yearClassName": "works_work_text u-text-style-small",
-      "imageSrc": "https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/68e36f423545f0f0d624de8c_image%206.avif",
+      "imageSrc": "/images/work/satusisi-social-house.webp",
+      "logoSrc": "/images/clients/satusisisocialhouse-logo.png",
+      "logoPadded": true,
       "services": [
         {
           "filterName": "brand-strategy",
@@ -87,6 +92,7 @@ export const WORK_HERO = {
       "year": "2025",
       "yearClassName": "works_work_text u-text-style-small",
       "imageSrc": "https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/68e36fd385a3ac7e20eb2a7c_IMG_2674%201.avif",
+      "logoSrc": "/images/clients/PLN-INDONESIAPOWER-LOGO.png",
       "services": [
         {
           "filterName": "website-strategy",
@@ -109,6 +115,8 @@ export const WORK_HERO = {
       "year": "2025",
       "yearClassName": "works_work_text u-text-style-small",
       "imageSrc": "https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/68e36f6a67c0bb840486917e_image-1.avif",
+      "logoSrc": "/images/clients/OTOBI-LOGO.jpeg",
+      "logoRounded": true,
       "services": [
         {
           "filterName": "website-strategy",
@@ -130,7 +138,8 @@ export const WORK_HERO = {
       "description": "Website development and SEO improvements that increased search visibility and helped generate more crane rental enquiries.",
       "year": "2026",
       "yearClassName": "works_work_text u-text-style-small",
-      "imageSrc": "https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/6a10111e38d73116c8849278_Slik.avif",
+      "imageSrc": "/images/work/berkah-ryan.webp",
+      "logoSrc": "/images/clients/berkahryan-logo.webp",
       "services": [
         {
           "filterName": "website-development",
@@ -145,6 +154,8 @@ export const WORK_HERO = {
       "year": "2025",
       "yearClassName": "works_work_text u-text-style-small",
       "imageSrc": "https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/68e36feaa84a7e56f526ef97_15_Mikeas_34513%201.avif",
+      "logoSrc": "/images/clients/Goethe-Logo.jpg",
+      "logoRounded": true,
       "services": [
         {
           "filterName": "website-strategy",
@@ -163,6 +174,7 @@ export const WORK_HERO = {
       "year": "2026",
       "yearClassName": "works_work_text u-text-style-small",
       "imageSrc": "https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/6a1010bcc3947445ad687f5d_Backhouse.avif",
+      "logoSrc": "/images/clients/berdikariraya.png",
       "services": [
         {
           "filterName": "website-strategy",
@@ -177,6 +189,7 @@ export const WORK_HERO = {
       "year": "",
       "yearClassName": "works_work_text u-text-style-small w-dyn-bind-empty",
       "imageSrc": "https://cdn.prod.website-files.com/68b66e92dfdef050e1802fa7/6a4cb0704d2b210c25519b1b_Squiggle.avif",
+      "logoSrc": "/images/clients/disnaker-kota-cilegon.png",
       "services": [
         {
           "filterName": "website-strategy",
