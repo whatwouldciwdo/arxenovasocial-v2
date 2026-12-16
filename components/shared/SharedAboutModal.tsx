@@ -51,13 +51,13 @@ export default function SharedAboutModal({ variant, ...rootProps }: SharedAboutM
           </div>
           <div className={"about_modal_content"}>
             <p data-split-reveal={"lines"} data-split={"heading"} className={"about_modal_p u-text-style-h5"}>
-              {"Hey I'm Fadel Febrian Alexander. I started ARXENOVA because I watched exceptional founders stay invisible because their presence never caught up to who they'd become despite the scale of their ambition."}
+              {"Hi, I'm Dzulfikar Adam, Web Developer at ARXENOVA. I build the websites and web applications behind our studio's work so strong ideas still hold up once they reach the browser."}
               <br />
               <br />
-              {"That gap became an obsession. I've spent years breaking down what separates forgettable digital presence from work that actually moves people, thinking that's reached over 60,000 creatives and shapes every project we take on."}
+              {"Good design loses its weight the moment a page feels sluggish or brittle. That is why I pay close attention to solid architecture and the subtle interaction details that keep a site responsive and dependable well after launch."}
               <br />
               <br />
-              {"When we work with founders, we are immersed in your story, ruthless about what moves people, and built to close the gap between who you are and how the world sees you."}
+              {"At ARXENOVA, engineering sits inside the creative conversation from day one. We build with clear intent so that what people experience on screen does justice to the work behind your brand."}
             </p>
             <div className={"about_modal_cover"}>
               <div className={"about_modal_deco_braille"}>
@@ -75,10 +75,14 @@ export default function SharedAboutModal({ variant, ...rootProps }: SharedAboutM
               </div>
               <div className={"about_modal_video_wrap"}>
                 <img
-                  src={"/images/about/about-placeholder.svg"}
-                  alt={"Temporary placeholder for the ARXENOVA studio team"}
+                  src={"/images/about/dzulfikar-adam.webp"}
+                  width={900}
+                  height={900}
+                  loading={"lazy"}
+                  alt={"Dzulfikar Adam, Web Developer at ARXENOVA, holding Forum Karya Inovasi awards at his workstation"}
                   className={"about_modal_video u-background-skeleton about-modal-video"}
                 />
+                <div className={"about_modal_scrim"} aria-hidden={"true"} />
                 <div className={"about_modal_overlay"} />
                 <div className={"about_modal_text u-text-style-h2"}>
                   {"listen"}

@@ -1413,3 +1413,132 @@ html.wf-design-mode .guide_wrap {
     transform: scale(1);
   }
 }
+
+/* Apps we develop: two pure centered orbits directly below Brands we've helped */
+.apps_home_divider {
+  margin-top: var(--_spacing---section-space--small);
+}
+
+.apps_home_wrap {
+  width: 100%;
+  position: relative;
+  padding-top: var(--_spacing---space--5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--_spacing---space--4);
+}
+
+.apps_home_top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.apps_motion_icon_btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid #2e2d29;
+  background-color: #141412;
+  color: #b2afa7;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.apps_motion_icon_btn:hover,
+.apps_motion_icon_btn[aria-pressed='true'] {
+  background-color: #1f1f1b;
+  color: var(--swatch--beige-100);
+  border-color: #6b6962;
+}
+
+.apps_motion_icon_btn:focus-visible {
+  outline: 2px solid var(--swatch--beige-100);
+  outline-offset: 2px;
+}
+
+.apps_orbits_center {
+  width: 100%;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: var(--_spacing---space--4) 0;
+}
+
+.apps_orbit_slot {
+  width: 100%;
+}
+
+.apps_orbit_canvas {
+  width: 100%;
+}
+
+.apps_orbit_center_logo {
+  width: auto !important;
+  height: auto !important;
+  max-width: 170px;
+  max-height: 60px;
+  object-fit: contain !important;
+  display: block;
+  pointer-events: none;
+}
+
+.apps_orbit_center_logo.is-mark {
+  max-width: 68px;
+  max-height: 68px;
+}
+
+@media screen and (max-width: 767px) {
+  .apps_home_top {
+    justify-content: space-between;
+  }
+
+  .apps_orbit_center_logo {
+    max-width: 118px;
+    max-height: 42px;
+  }
+
+  .apps_orbit_center_logo.is-mark {
+    max-width: 48px;
+    max-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apps_motion_icon_btn {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* About modal cover: preserve full natural aspect ratio and match CTA monochrome filter + 40% dark overlay scrim */
+.about_modal_video {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(100%) contrast(1.06);
+}
+
+.about_modal_scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #000;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.about_modal_video_wrap .about_modal_text {
+  z-index: 1;
+}
