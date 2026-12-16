@@ -16,7 +16,7 @@ import { WORK_HTML } from '@/data/html-work';
 import tree, { WORK_MENU_TREE_SOURCE_SHA256 } from '@/data/work-menu-tree';
 import { WORK_HERO_SOURCE_SHA256 } from '@/data/work/hero';
 import type { Metadata } from 'next';
-import { OG_IMAGE } from '@/data/seo';
+import { OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/data/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +27,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: '/work',
+    title: 'Portfolio Jasa Website Cilegon & Serang | ARXENOVA',
+    description: 'Portfolio website, SEO, branding, dan pengalaman digital pilihan dari ARXENOVA.',
+    images: [
+      {
+        url: OG_IMAGE,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        alt: 'Portfolio ARXENOVA: jasa website, design, dan SEO',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
     title: 'Portfolio Jasa Website Cilegon & Serang | ARXENOVA',
     description: 'Portfolio website, SEO, branding, dan pengalaman digital pilihan dari ARXENOVA.',
     images: [OG_IMAGE],

@@ -7,12 +7,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/_next/', '/api/'],
+        disallow: ['/_next/', '/api/', '/projects/'],
       },
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot'],
         allow: '/',
-        disallow: ['/_next/', '/api/'],
+        disallow: ['/_next/', '/api/', '/projects/'],
       },
     ],
     sitemap: absoluteUrl('/sitemap.xml'),

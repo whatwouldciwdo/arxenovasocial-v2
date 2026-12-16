@@ -2,7 +2,9 @@ export const SITE_URL = 'https://arxenovasocial.com';
 export const SITE_NAME = 'ARXENOVA';
 export const CONTACT_EMAIL = 'hello@arxenovasocial.com';
 export const CONTACT_PHONE = '+6281285313084';
-export const OG_IMAGE = 'https://cdn.prod.website-files.com/68b652bbd6c64a44c8fe3e5e/6a4df8b2aef24dbe74b85600_OG.jpg';
+export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
 
 export const LOCAL_SEO_KEYWORDS = [
   'jasa website Cilegon',

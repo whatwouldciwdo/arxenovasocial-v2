@@ -11,6 +11,8 @@ import {
   CONTACT_PHONE,
   LOCAL_SEO_KEYWORDS,
   OG_IMAGE,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
@@ -53,7 +55,14 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: 'Jasa Website & SEO Cilegon dan Serang | ARXENOVA',
     description: SITE_DESCRIPTION,
-    images: [{ url: OG_IMAGE, alt: 'ARXENOVA — jasa website dan SEO Cilegon dan Serang' }],
+    images: [
+      {
+        url: OG_IMAGE,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        alt: 'ARXENOVA: jasa website, design, pengembangan aplikasi, dan SEO Cilegon, Serang, dan Jakarta',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -81,6 +90,7 @@ const organizationSchema = {
   areaServed: [
     { '@type': 'City', name: 'Cilegon' },
     { '@type': 'City', name: 'Serang' },
+    { '@type': 'City', name: 'Jakarta' },
     { '@type': 'AdministrativeArea', name: 'Banten' },
   ],
   knowsAbout: [...LOCAL_SEO_KEYWORDS, 'Brand Strategy', 'Visual Identity', 'UI/UX Design'],
